@@ -27,7 +27,7 @@ gem "tailwindcss-rails"
 
 gem "httparty"
 
-gem "connection_pool", "~> 2.4"
+gem "connection_pool", "~> 3.0"
 
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"
