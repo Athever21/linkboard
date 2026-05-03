@@ -1,0 +1,65 @@
+<%= turbo_stream_from "bookmark_#{bookmark.id}" if bookmark.pending? %>
+
+<div id="bookmark_<%= bookmark.id %>"
+     data-search-target="card"
+     data-searchable="<%= [bookmark.title, bookmark.url, bookmark.description, bookmark.tags.map(&:name).join(' ')].compact.join(' ') %>"
+     class="bg-gray-900 border border-gray-800 rounded-xl p-4 flex items-start gap-4">
+
+  <%# Favicon %>
+  <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-gray-800 flex items-center justify-center overflow-hidden">
+    <% if bookmark.favicon_url.present? %>
+      <img src="<%= bookmark.favicon_url %>" class="w-5 h-5" alt="">
+    <% else %>
+      <span class="text-gray-500 text-xs">🔖</span>
+    <% end %>
+  </div>
+
+  <%# Content %>
+  <div class="flex-1 min-w-0">
+    <a href="<%= bookmark.url %>" target="_blank" rel="noopener noreferrer"
+       class="text-white font-medium hover:text-blue-400 transition-colors block truncate">
+      <%= bookmark.title.present? ? bookmark.title : bookmark.url %>
+    </a>
+
+    <% if bookmark.description.present? %>
+      <p class="text-sm text-gray-400 mt-1 line-clamp-2"><%= bookmark.description %></p>
+    <% end %>
+
+    <div class="flex items-center gap-2 mt-2">
+      <span class="text-xs text-gray-600 truncate"><%= bookmark.url %></span>
+      <% if bookmark.pending? %>
+        <span class="text-xs text-yellow-600 bg-yellow-950 px-2 py-0.5 rounded-full flex-shrink-0">
+          fetching...
+        </span>
+      <% end %>
+    </div>
+
+    <%# Tags %>
+    <% if bookmark.tags.any? %>
+      <div class="flex flex-wrap gap-1 mt-2">
+        <% bookmark.tags.each do |tag| %>
+          <%= link_to tag.name, bookmarks_path(tag: tag.name),
+              class: "text-xs bg-gray-800 hover:bg-gray-700 text-gray-400
+                      hover:text-white px-2 py-0.5 rounded-full transition-colors" %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <%# Collection %>
+    <% if bookmark.collection.present? %>
+    <%= link_to "📁 #{bookmark.collection.name}",
+        bookmarks_path(collection_id: bookmark.collection_id),
+        class: "text-xs text-blue-500 hover:text-blue-400 mt-2 inline-block" %>
+    <% end %>
+  </div>
+
+  <%# OG image %>
+  <% if bookmark.og_image_url.present? %>
+    <img src="<%= bookmark.og_image_url %>"
+         class="flex-shrink-0 w-20 h-14 object-cover rounded-lg" alt="">
+  <% end %>
+
+  <%# Remove button %>
+  <%= button_to "✕", bookmark_path(bookmark), method: :delete,
+      class: "flex-shrink-0 text-gray-600 hover:text-red-400 transition-colors text-sm" %>
+</div>
