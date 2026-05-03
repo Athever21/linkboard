@@ -19,7 +19,7 @@ gem "jbuilder"
 # Use Redis adapter to run Action Cable in production
 gem "redis", ">= 4.0.1"
 
-gem "sidekiq", "~> 7.0"
+gem "sidekiq", "~> 8.0"
 
 gem "devise", "~> 4.9"
 
