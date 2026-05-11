@@ -21,7 +21,7 @@ gem "redis", ">= 4.0.1"
 
 gem "sidekiq", "~> 7.0"
 
-gem "devise", "~> 4.9"
+gem "devise", "~> 5.0"
 
 gem "tailwindcss-rails"
 
